@@ -10,7 +10,7 @@ import { ShoppingCart, Heart, Star } from 'lucide-react'
 
 export default function Favorites() {
   const navigate = useNavigate()
-  const { loved, wantToTry, removeFromLoved, removeFromWantToTry } = useFavorites()
+  const { loved, wantToTry, notes, removeFromLoved, removeFromWantToTry, setNote, removeNote } = useFavorites()
   const { addFromVegetableIds } = useShoppingList()
 
   const lovedVegetables = loved
@@ -70,8 +70,11 @@ export default function Favorites() {
         <FavoritesList
           lovedVegetables={lovedVegetables}
           wantToTryVegetables={wantToTryVegetables}
+          notes={notes}
           onRemoveLoved={removeFromLoved}
           onRemoveWantToTry={removeFromWantToTry}
+          onSetNote={setNote}
+          onRemoveNote={removeNote}
           onViewDetail={handleViewDetail}
         />
       </div>

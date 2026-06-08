@@ -2,19 +2,26 @@ import React from 'react'
 import { Vegetable, categoryNames, categoryColors, monthNames } from '@/types'
 import { Heart, Star, Trash2 } from 'lucide-react'
 import ChalkCard from '@/components/common/ChalkCard'
+import NoteEditor from '@/components/common/NoteEditor'
 import { cn } from '@/lib/utils'
 
 interface FavoriteItemProps {
   vegetable: Vegetable
   type: 'loved' | 'wantToTry'
+  note: string
   onRemove: () => void
+  onSetNote: (note: string) => void
+  onRemoveNote: () => void
   onClick: () => void
 }
 
 export default function FavoriteItem({
   vegetable,
   type,
+  note,
   onRemove,
+  onSetNote,
+  onRemoveNote,
   onClick,
 }: FavoriteItemProps) {
   const handleRemoveClick = (e: React.MouseEvent) => {
@@ -60,22 +67,42 @@ export default function FavoriteItem({
               </span>
             )}
           </div>
+
+          {note && (
+            <div className="mt-3 p-3 rounded-lg bg-yellow-500/10 border border-yellow-400/30">
+              <p
+                className="text-sm text-yellow-200/90 leading-relaxed"
+                style={{ textShadow: '1px 1px 2px rgba(0,0,0,0.2)' }}
+              >
+                📝 {note}
+              </p>
+            </div>
+          )}
         </div>
 
-        <button
-          onClick={handleRemoveClick}
-          className={cn(
-            'p-2 rounded-lg',
-            'text-emerald-300/50 hover:text-rose-400',
-            'hover:bg-rose-400/10',
-            'transition-all duration-200',
-            'opacity-0 group-hover:opacity-100',
-            'focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-rose-400/50'
-          )}
-          aria-label="移除收藏"
-        >
-          <Trash2 className="w-5 h-5" />
-        </button>
+        <div className="flex flex-col items-center gap-2">
+          <NoteEditor
+            note={note}
+            onSave={onSetNote}
+            onRemove={onRemoveNote}
+            vegetableName={vegetable.name}
+            triggerSize="sm"
+          />
+          <button
+            onClick={handleRemoveClick}
+            className={cn(
+              'p-2 rounded-lg',
+              'text-emerald-300/50 hover:text-rose-400',
+              'hover:bg-rose-400/10',
+              'transition-all duration-200',
+              'opacity-0 group-hover:opacity-100',
+              'focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-rose-400/50'
+            )}
+            aria-label="移除收藏"
+          >
+            <Trash2 className="w-5 h-5" />
+          </button>
+        </div>
       </div>
     </ChalkCard>
   )

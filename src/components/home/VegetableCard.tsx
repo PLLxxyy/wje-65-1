@@ -4,6 +4,7 @@ import { getMonthRangeText } from '@/utils/dateUtils'
 import { Heart, Star, ShoppingCart, Eye } from 'lucide-react'
 import ChalkCard from '@/components/common/ChalkCard'
 import ChalkButton from '@/components/common/ChalkButton'
+import NoteEditor from '@/components/common/NoteEditor'
 import { cn } from '@/lib/utils'
 
 interface VegetableCardProps {
@@ -11,9 +12,12 @@ interface VegetableCardProps {
   isLoved: boolean
   isWantToTry: boolean
   isInShoppingList: boolean
+  note: string
   onToggleLoved: () => void
   onToggleWantToTry: () => void
   onAddToShoppingList: () => void
+  onSetNote: (note: string) => void
+  onRemoveNote: () => void
   onClick: () => void
 }
 
@@ -22,9 +26,12 @@ export default function VegetableCard({
   isLoved,
   isWantToTry,
   isInShoppingList,
+  note,
   onToggleLoved,
   onToggleWantToTry,
   onAddToShoppingList,
+  onSetNote,
+  onRemoveNote,
   onClick,
 }: VegetableCardProps) {
   return (
@@ -82,6 +89,17 @@ export default function VegetableCard({
         应季: {getMonthRangeText(vegetable.seasonMonths)}
       </p>
 
+      {note && (
+        <div className="mx-2 mb-4 p-3 rounded-lg bg-yellow-500/10 border border-yellow-400/30">
+          <p
+            className="text-xs text-yellow-200/90 line-clamp-2 leading-relaxed"
+            style={{ textShadow: '1px 1px 2px rgba(0,0,0,0.2)' }}
+          >
+            📝 {note}
+          </p>
+        </div>
+      )}
+
       <div className="flex justify-center gap-2 mb-4">
         <button
           onClick={(e) => {
@@ -133,6 +151,14 @@ export default function VegetableCard({
         >
           <ShoppingCart className="w-5 h-5" />
         </button>
+
+        <NoteEditor
+          note={note}
+          onSave={onSetNote}
+          onRemove={onRemoveNote}
+          vegetableName={vegetable.name}
+          triggerSize="md"
+        />
       </div>
 
       <div className="mt-auto">

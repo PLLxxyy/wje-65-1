@@ -8,9 +8,12 @@ interface VegetableGridProps {
   lovedIds: string[]
   wantToTryIds: string[]
   shoppingListIds: string[]
+  notes: Record<string, string>
   onToggleLoved: (id: string) => void
   onToggleWantToTry: (id: string) => void
   onAddToShoppingList: (id: string) => void
+  onSetNote: (id: string, note: string) => void
+  onRemoveNote: (id: string) => void
   onViewDetail: (id: string) => void
   loading?: boolean
 }
@@ -20,9 +23,12 @@ export default function VegetableGrid({
   lovedIds,
   wantToTryIds,
   shoppingListIds,
+  notes,
   onToggleLoved,
   onToggleWantToTry,
   onAddToShoppingList,
+  onSetNote,
+  onRemoveNote,
   onViewDetail,
   loading = false,
 }: VegetableGridProps) {
@@ -76,9 +82,12 @@ export default function VegetableGrid({
             isLoved={lovedIds.includes(vegetable.id)}
             isWantToTry={wantToTryIds.includes(vegetable.id)}
             isInShoppingList={shoppingListIds.includes(vegetable.id)}
+            note={notes[vegetable.id] || ''}
             onToggleLoved={() => onToggleLoved(vegetable.id)}
             onToggleWantToTry={() => onToggleWantToTry(vegetable.id)}
             onAddToShoppingList={() => onAddToShoppingList(vegetable.id)}
+            onSetNote={(note) => onSetNote(vegetable.id, note)}
+            onRemoveNote={() => onRemoveNote(vegetable.id)}
             onClick={() => onViewDetail(vegetable.id)}
           />
         </div>

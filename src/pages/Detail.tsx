@@ -12,7 +12,7 @@ import ChalkButton from '@/components/common/ChalkButton'
 export default function Detail() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
-  const { toggleLoved, toggleWantToTry, isLoved, isWantToTry } = useFavorites()
+  const { toggleLoved, toggleWantToTry, isLoved, isWantToTry, getNote, setNote, removeNote, notes } = useFavorites()
   const { addItem, isInList } = useShoppingList()
 
   const vegetable = id ? getVegetableById(vegetables, id) : undefined
@@ -54,9 +54,12 @@ export default function Detail() {
         isLoved={isLoved(vegetable.id)}
         isWantToTry={isWantToTry(vegetable.id)}
         isInShoppingList={isInList(vegetable.id)}
+        note={getNote(vegetable.id)}
         onToggleLoved={() => toggleLoved(vegetable.id)}
         onToggleWantToTry={() => toggleWantToTry(vegetable.id)}
         onAddToShoppingList={() => addItem(vegetable.id)}
+        onSetNote={(note) => setNote(vegetable.id, note)}
+        onRemoveNote={() => removeNote(vegetable.id)}
         onBack={() => navigate(-1)}
       />
 
@@ -74,10 +77,13 @@ export default function Detail() {
                   isLoved={isLoved(v.id)}
                   isWantToTry={isWantToTry(v.id)}
                   isInShoppingList={isInList(v.id)}
+                  note={notes[v.id] || ''}
                   onToggleLoved={() => toggleLoved(v.id)}
                   onToggleWantToTry={() => toggleWantToTry(v.id)}
                   onAddToShoppingList={() => addItem(v.id)}
-                  onClick={() => navigate(`/detail/${v.id}`)}
+                  onSetNote={(note) => setNote(v.id, note)}
+                  onRemoveNote={() => removeNote(v.id)}
+                  onClick={() => navigate(`/vegetable/${v.id}`)}
                 />
               ))}
             </div>

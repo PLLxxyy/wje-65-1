@@ -24,7 +24,7 @@ export default function Browse() {
     setSelectedCategory,
   } = useSeasonalVegetables()
 
-  const { loved, wantToTry, toggleLoved, toggleWantToTry } = useFavorites()
+  const { loved, wantToTry, notes, toggleLoved, toggleWantToTry, setNote, removeNote } = useFavorites()
   const { items, addItem } = useShoppingList()
 
   const shoppingListIds = useMemo(() => items.map(item => item.vegetableId), [items])
@@ -91,9 +91,12 @@ export default function Browse() {
           lovedIds={loved}
           wantToTryIds={wantToTry}
           shoppingListIds={shoppingListIds}
+          notes={notes}
           onToggleLoved={toggleLoved}
           onToggleWantToTry={toggleWantToTry}
           onAddToShoppingList={addItem}
+          onSetNote={setNote}
+          onRemoveNote={removeNote}
           onViewDetail={handleViewDetail}
         />
       </div>

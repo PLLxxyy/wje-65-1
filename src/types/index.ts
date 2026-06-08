@@ -30,6 +30,7 @@ export interface SolarTerm {
 export interface UserFavorites {
   loved: string[];
   wantToTry: string[];
+  notes: Record<string, string>;
 }
 
 export interface ShoppingItem {

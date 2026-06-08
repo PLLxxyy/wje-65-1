@@ -14,7 +14,7 @@ import { Leaf, Heart, ShoppingCart, ChevronRight } from 'lucide-react';
 export default function Home() {
   const navigate = useNavigate();
   const { seasonalVegetables, selectedRegion, selectedMonth, setSelectedRegion, setSelectedMonth } = useSeasonalVegetables();
-  const { loved, wantToTry, toggleLoved, toggleWantToTry, isLoved, isWantToTry } = useFavorites();
+  const { loved, wantToTry, notes, toggleLoved, toggleWantToTry, setNote, removeNote } = useFavorites();
   const { items, addItem, removeItem, isInList, getItemQuantity } = useShoppingList();
   const { currentTerm, currentTips } = useSolarTerm();
 
@@ -64,9 +64,12 @@ export default function Home() {
             lovedIds={loved}
             wantToTryIds={wantToTry}
             shoppingListIds={items.map(item => item.vegetableId)}
+            notes={notes}
             onToggleLoved={toggleLoved}
             onToggleWantToTry={toggleWantToTry}
             onAddToShoppingList={addItem}
+            onSetNote={setNote}
+            onRemoveNote={removeNote}
             onViewDetail={(id) => navigate(`/vegetable/${id}`)}
           />
         </div>

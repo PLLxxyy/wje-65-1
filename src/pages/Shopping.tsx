@@ -26,7 +26,7 @@ export default function Shopping() {
   } = useShoppingList()
 
   const { seasonalVegetables } = useSeasonalVegetables()
-  const { isLoved, isWantToTry, toggleLoved, toggleWantToTry } = useFavorites()
+  const { isLoved, isWantToTry, toggleLoved, toggleWantToTry, notes, setNote, removeNote } = useFavorites()
 
   const handleExport = async () => {
     try {
@@ -79,9 +79,12 @@ export default function Shopping() {
                   isLoved={isLoved(vegetable.id)}
                   isWantToTry={isWantToTry(vegetable.id)}
                   isInShoppingList={isInList(vegetable.id)}
+                  note={notes[vegetable.id] || ''}
                   onToggleLoved={() => toggleLoved(vegetable.id)}
                   onToggleWantToTry={() => toggleWantToTry(vegetable.id)}
                   onAddToShoppingList={() => handleQuickAdd(vegetable.id)}
+                  onSetNote={(note) => setNote(vegetable.id, note)}
+                  onRemoveNote={() => removeNote(vegetable.id)}
                   onClick={() => setSelectedVegetableId(vegetable.id)}
                 />
               ))}

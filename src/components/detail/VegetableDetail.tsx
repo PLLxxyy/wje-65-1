@@ -1,9 +1,10 @@
 import React from 'react'
 import { Vegetable, categoryNames, categoryColors } from '@/types'
 import { getMonthRangeText } from '@/utils/dateUtils'
-import { ArrowLeft, Heart, Star, ShoppingCart, Check, Info, Droplets, ChefHat, Calendar, Tag } from 'lucide-react'
+import { ArrowLeft, Heart, Star, ShoppingCart, Check, Info, Droplets, ChefHat, Calendar, Tag, StickyNote } from 'lucide-react'
 import ChalkCard from '@/components/common/ChalkCard'
 import ChalkButton from '@/components/common/ChalkButton'
+import NoteEditor from '@/components/common/NoteEditor'
 import { cn } from '@/lib/utils'
 
 interface VegetableDetailProps {
@@ -11,9 +12,12 @@ interface VegetableDetailProps {
   isLoved: boolean
   isWantToTry: boolean
   isInShoppingList: boolean
+  note: string
   onToggleLoved: () => void
   onToggleWantToTry: () => void
   onAddToShoppingList: () => void
+  onSetNote: (note: string) => void
+  onRemoveNote: () => void
   onBack: () => void
 }
 
@@ -54,9 +58,12 @@ export default function VegetableDetail({
   isLoved,
   isWantToTry,
   isInShoppingList,
+  note,
   onToggleLoved,
   onToggleWantToTry,
   onAddToShoppingList,
+  onSetNote,
+  onRemoveNote,
   onBack,
 }: VegetableDetailProps) {
   return (
@@ -161,7 +168,31 @@ export default function VegetableDetail({
                   />
                   {isWantToTry ? '已想试试' : '想试试'}
                 </ChalkButton>
+
+                <NoteEditor
+                  note={note}
+                  onSave={onSetNote}
+                  onRemove={onRemoveNote}
+                  vegetableName={vegetable.name}
+                  triggerSize="md"
+                />
               </div>
+
+              {note && (
+                <div className="p-4 rounded-lg bg-yellow-500/10 border-2 border-yellow-400/40">
+                  <div className="flex items-start gap-3">
+                    <StickyNote className="w-5 h-5 text-yellow-300 flex-shrink-0 mt-0.5" />
+                    <div className="flex-1">
+                      <h4 className="text-sm font-bold text-yellow-300 mb-1" style={{ textShadow: '1px 1px 2px rgba(0,0,0,0.3)' }}>
+                        我的备注
+                      </h4>
+                      <p className="text-emerald-50/90 leading-relaxed" style={{ textShadow: '1px 1px 2px rgba(0,0,0,0.2)' }}>
+                        {note}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
 
               <ChalkButton
                 variant={isInShoppingList ? 'success' : 'primary'}

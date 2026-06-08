@@ -8,8 +8,11 @@ import FavoriteItem from './FavoriteItem'
 interface FavoritesListProps {
   lovedVegetables: Vegetable[]
   wantToTryVegetables: Vegetable[]
+  notes: Record<string, string>
   onRemoveLoved: (id: string) => void
   onRemoveWantToTry: (id: string) => void
+  onSetNote: (id: string, note: string) => void
+  onRemoveNote: (id: string) => void
   onViewDetail: (id: string) => void
 }
 
@@ -18,8 +21,11 @@ type TabType = 'loved' | 'wantToTry'
 export default function FavoritesList({
   lovedVegetables,
   wantToTryVegetables,
+  notes,
   onRemoveLoved,
   onRemoveWantToTry,
+  onSetNote,
+  onRemoveNote,
   onViewDetail,
 }: FavoritesListProps) {
   const [activeTab, setActiveTab] = useState<TabType>('loved')
@@ -98,7 +104,10 @@ export default function FavoritesList({
                 key={vegetable.id}
                 vegetable={vegetable}
                 type={activeTab}
+                note={notes[vegetable.id] || ''}
                 onRemove={() => currentRemove(vegetable.id)}
+                onSetNote={(note) => onSetNote(vegetable.id, note)}
+                onRemoveNote={() => onRemoveNote(vegetable.id)}
                 onClick={() => onViewDetail(vegetable.id)}
               />
             ))}
